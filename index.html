@@ -160,42 +160,43 @@
           </div>
         </div>
 
-<div class="space-y-2.5">
-            <p id="walletLockHint" class="text-xs font-medium text-terracotta">
-              🔒 Συμπλήρωσε όνομα & κινητό/email και πάτα «Έκδοση / Ανάκτηση Κάρτας» για να ξεκλειδώσει το Wallet:
-            </p>
-            <div id="walletButtonsWrap" class="flex flex-wrap gap-3 opacity-40 pointer-events-none transition duration-300">
-              <!-- Apple Wallet -->
-              <button type="button" onclick="saveToWallet('apple')" class="flex items-center gap-3 bg-black text-white px-5 py-3 rounded-xl border border-white/15 hover:opacity-90 transition shadow-sm">
-                <svg class="w-7 h-7 shrink-0" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect x="3" y="6" width="30" height="24" rx="5" fill="#1C1C1E" stroke="#3A3A3C" stroke-width="1.2"/>
-                  <path d="M6 10.5C6 9.11929 7.11929 8 8.5 8H27.5C28.8807 8 30 9.11929 30 10.5V13H6V10.5Z" fill="#3B82F6"/>
-                  <path d="M6 12.5H30V15.5H6V12.5Z" fill="#F59E0B"/>
-                  <path d="M6 15H30V18H6V15Z" fill="#10B981"/>
-                  <path d="M6 17.5H30V20.5H6V17.5Z" fill="#EF4444"/>
-                  <path d="M5 18H13.2C13.7 20.3 15.6 22 18 22C20.4 22 22.3 20.3 22.8 18H31V25.5C31 27.433 29.433 29 27.5 29H8.5C6.567 29 5 27.433 5 25.5V18Z" fill="#F5F5F7"/>
-                </svg>
-                <div class="text-left leading-tight">
-                  <span class="block text-[9px] uppercase tracking-wider text-white/80">Add to</span>
-                  <span class="block text-sm font-semibold text-white">Apple Wallet</span>
-                </div>
-              </button>
+        <div class="space-y-2.5">
+          <p id="walletLockHint" class="text-xs font-medium text-terracotta">
+            🔒 Συμπλήρωσε όνομα & κινητό/email και πάτα «Έκδοση / Ανάκτηση Κάρτας» για να ξεκλειδώσει το Wallet:
+          </p>
+          <div id="walletButtonsWrap" class="flex flex-wrap gap-3 opacity-40 pointer-events-none transition duration-300">
+            <!-- Apple Wallet -->
+            <button type="button" onclick="saveToWallet('apple')" class="flex items-center gap-3 bg-black text-white px-5 py-3 rounded-xl border border-white/15 hover:opacity-90 transition shadow-sm">
+              <svg class="w-7 h-7 shrink-0" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="3" y="6" width="30" height="24" rx="5" fill="#1C1C1E" stroke="#3A3A3C" stroke-width="1.2"/>
+                <path d="M6 10.5C6 9.11929 7.11929 8 8.5 8H27.5C28.8807 8 30 9.11929 30 10.5V13H6V10.5Z" fill="#3B82F6"/>
+                <path d="M6 12.5H30V15.5H6V12.5Z" fill="#F59E0B"/>
+                <path d="M6 15H30V18H6V15Z" fill="#10B981"/>
+                <path d="M6 17.5H30V20.5H6V17.5Z" fill="#EF4444"/>
+                <path d="M5 18H13.2C13.7 20.3 15.6 22 18 22C20.4 22 22.3 20.3 22.8 18H31V25.5C31 27.433 29.433 29 27.5 29H8.5C6.567 29 5 27.433 5 25.5V18Z" fill="#F5F5F7"/>
+              </svg>
+              <div class="text-left leading-tight">
+                <span class="block text-[9px] uppercase tracking-wider text-white/80">Add to</span>
+                <span class="block text-sm font-semibold text-white">Apple Wallet</span>
+              </div>
+            </button>
 
-              <!-- Google Wallet -->
-              <button type="button" onclick="saveToWallet('google')" class="flex items-center gap-3 bg-[#1F1F1F] text-white px-5 py-3 rounded-xl border border-white/15 hover:opacity-90 transition shadow-sm">
-                <svg class="w-7 h-7 shrink-0" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect x="4" y="7" width="28" height="10" rx="3" fill="#4285F4"/>
-                  <rect x="4" y="11" width="28" height="10" rx="3" fill="#34A853"/>
-                  <rect x="4" y="15" width="28" height="10" rx="3" fill="#FBBC05"/>
-                  <path d="M4 19H12.5C13.3 21.3 15.5 23 18 23C20.5 23 22.7 21.3 23.5 19H32V25C32 27.2091 30.2091 29 28 29H8C5.79086 29 4 27.2091 4 25V19Z" fill="#EA4335"/>
-                </svg>
-                <div class="text-left leading-tight">
-                  <span class="block text-[9px] uppercase tracking-wider text-white/80">Save to</span>
-                  <span class="block text-sm font-semibold text-white">Google Wallet</span>
-                </div>
-              </button>
-            </div>
+            <!-- Google Wallet -->
+            <button type="button" onclick="saveToWallet('google')" class="flex items-center gap-3 bg-[#1F1F1F] text-white px-5 py-3 rounded-xl border border-white/15 hover:opacity-90 transition shadow-sm">
+              <svg class="w-7 h-7 shrink-0" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="4" y="7" width="28" height="10" rx="3" fill="#4285F4"/>
+                <rect x="4" y="11" width="28" height="10" rx="3" fill="#34A853"/>
+                <rect x="4" y="15" width="28" height="10" rx="3" fill="#FBBC05"/>
+                <path d="M4 19H12.5C13.3 21.3 15.5 23 18 23C20.5 23 22.7 21.3 23.5 19H32V25C32 27.2091 30.2091 29 28 29H8C5.79086 29 4 27.2091 4 25V19Z" fill="#EA4335"/>
+              </svg>
+              <div class="text-left leading-tight">
+                <span class="block text-[9px] uppercase tracking-wider text-white/80">Save to</span>
+                <span class="block text-sm font-semibold text-white">Google Wallet</span>
+              </div>
+            </button>
           </div>
+        </div>
+      </div>
 
       <!-- Pass Preview -->
       <div class="flex justify-center">
@@ -433,6 +434,8 @@
     const SUPABASE_URL = "https://zjatsbussrtuatjnppoq.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_jz8P6GXi3hnhD8mU7NuKCA_4_Yy6DGy";
     const EFTHIMIA_ADMIN_PIN = "2027";
+    const PASS2U_MODEL_URL = "https://www.pass2u.net/p/UC-5nz-7p6i9?openExternalBrowser=1";
+
     const isSupabaseConfigured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_PROJECT_ID");
     const db = isSupabaseConfigured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
@@ -489,7 +492,7 @@
         cat_all: "Όλα", cat_festive: "Γιορτινά & Γούρια", cat_candles: "Κεριά & Cocktails", cat_diffusers: "Αρωματικά Χώρου & Ντουλάπας", cat_melts: "Wax Melts & Melters",
         wallet_badge: "Scented Dreams VIP Club", wallet_title: "Κάρτα Μέλους στο Apple & Google Wallet",
         wallet_sub: "Απόκτησε τη δική σου ψηφιακή κάρτα επιβράβευσης ή βρες την υπάρχουσα κάρτα σου βάζοντας το κινητό/email σου! Στις 5 επισκέψεις κερδίζεις ΔΩΡΕΑΝ γέμισμα κεριού σόγιας σε δοχείο της επιλογής σου.",
-        wallet_name_lbl: "Ονοματεπώνυμο", wallet_phone_lbl: "Κινητό ή Email", wallet_create_btn: "Έκδοση / Ανάκτηση Κάρτας", wallet_save_hint: "Αποθήκευσε την κάρτα στο κινητό σου:",
+        wallet_name_lbl: "Ονοματεπώνυμο", wallet_phone_lbl: "Κινητό ή Email", wallet_create_btn: "Έκδοση / Ανάκτηση Κάρτας",
         scents_title: "Πλήρης Λίστα Αρωμάτων", scents_sub: "Όλα τα κεριά, diffusers, wax melts και αρωματικά ντουλάπας φτιάχνονται στο άρωμα που θα διαλέξεις",
         custom_badge: "Bespoke Creations", custom_title: "Διακοσμητικές Πιατέλες, Refills & Μπομπονιέρες",
         custom_sub: "Θέλεις μια πιατέλα διακοσμημένη στο δικό σου budget (15€–25€), γέμισμα σε δικό σου δοχείο ή μπομπονιέρες; Φτιάξε το αίτημά σου εδώ!",
@@ -510,7 +513,7 @@
         cat_all: "All", cat_festive: "Festive & Lucky Charms", cat_candles: "Candles & Cocktails", cat_diffusers: "Diffusers & Wardrobe", cat_melts: "Wax Melts & Melters",
         wallet_badge: "Scented Dreams VIP Club", wallet_title: "Loyalty Pass for Apple & Google Wallet",
         wallet_sub: "Get your digital reward card or retrieve your existing stamps by entering your phone/email! On your 5th visit enjoy a FREE soy candle refill.",
-        wallet_name_lbl: "Full Name", wallet_phone_lbl: "Phone or Email", wallet_create_btn: "Issue / Retrieve Pass", wallet_save_hint: "Save your pass to your phone:",
+        wallet_name_lbl: "Full Name", wallet_phone_lbl: "Phone or Email", wallet_create_btn: "Issue / Retrieve Pass",
         scents_title: "Complete Fragrance Menu", scents_sub: "All candles, diffusers, wax melts, and wardrobe tablets can be scented to order",
         custom_badge: "Bespoke Creations", custom_title: "Custom Platters, Refills & Event Favors",
         custom_sub: "Want a table platter styled to your budget (€15–€25), a refill in your own jar, or wedding favors? Request it here!",
@@ -522,7 +525,20 @@
     };
 
     let currentLang = 'el', activeCategory = 'all', cart = [], allMembersCache = [];
+    let isMemberAuthenticated = false;
     let loyaltyState = JSON.parse(localStorage.getItem('sdb_loyalty')) || { full_name: 'Guest Member', contact: '', member_code: 'SDB-2027-VIP', stamps: 0 };
+
+    function unlockWalletButtons() {
+      isMemberAuthenticated = true;
+      const wrap = document.getElementById('walletButtonsWrap');
+      const hint = document.getElementById('walletLockHint');
+      if (wrap) wrap.classList.remove('opacity-40', 'pointer-events-none');
+      if (hint) {
+        hint.textContent = "✅ Η κάρτα σου είναι έτοιμη! Πάτα για προσθήκη στο πορτοφόλι σου:";
+        hint.classList.remove('text-terracotta');
+        hint.classList.add('text-emerald-700');
+      }
+    }
 
     async function init() {
       document.querySelectorAll('.scent-select').forEach(sel => {
@@ -533,18 +549,42 @@
       const badge = document.getElementById('dbSyncBadge');
       if (isSupabaseConfigured) {
         badge.textContent = "● Supabase Connected";
-        if (loyaltyState.contact) await syncCustomerFromDB(loyaltyState.contact);
+        if (loyaltyState.contact) {
+          const found = await syncCustomerFromDB(loyaltyState.contact);
+          if (found) unlockWalletButtons();
+        }
       } else { badge.textContent = "● Live Mode"; }
       if (loyaltyState.full_name !== 'Guest Member') document.getElementById('memberNameInput').value = loyaltyState.full_name;
-      if (loyaltyState.contact) { document.getElementById('memberContactInput').value = loyaltyState.contact; document.getElementById('custMemberId').value = loyaltyState.member_code; }
+      if (loyaltyState.contact) {
+        document.getElementById('memberContactInput').value = loyaltyState.contact;
+        document.getElementById('custMemberId').value = loyaltyState.member_code;
+        unlockWalletButtons();
+      }
       renderWalletCard();
     }
 
     async function syncCustomerFromDB(contactVal) {
       if (!db || !contactVal) return null;
-      const clean = contactVal.trim().toLowerCase();
-      const { data } = await db.from('members').select('*').or(`contact.ilike.%${clean}%,member_code.ilike.%${clean}%`).limit(1);
-      if (data && data.length > 0) { loyaltyState = data[0]; localStorage.setItem('sdb_loyalty', JSON.stringify(loyaltyState)); return data[0]; }
+      try {
+        const clean = contactVal.trim().toLowerCase();
+        const { data, error } = await db
+          .from('members')
+          .select('*')
+          .or(`contact.ilike.%${clean}%,member_code.ilike.%${clean}%`)
+          .limit(1);
+
+        if (error) {
+          console.error("Supabase read error:", error.message);
+          return null;
+        }
+        if (data && data.length > 0) {
+          loyaltyState = data[0];
+          localStorage.setItem('sdb_loyalty', JSON.stringify(loyaltyState));
+          return data[0];
+        }
+      } catch (err) {
+        console.error("Network/Supabase error:", err);
+      }
       return null;
     }
 
@@ -552,25 +592,74 @@
       const nameInput = document.getElementById('memberNameInput').value.trim();
       const contactInput = document.getElementById('memberContactInput').value.trim();
       const statusMsg = document.getElementById('memberStatusMsg');
-      if (!contactInput) { statusMsg.textContent = "Βάλε κινητό ή email!"; return; }
-      statusMsg.textContent = "Αναζήτηση...";
-      if (db) {
-        const existing = await syncCustomerFromDB(contactInput);
-        if (existing) {
-          if (nameInput && existing.full_name !== nameInput) { await db.from('members').update({ full_name: nameInput }).eq('id', existing.id); existing.full_name = nameInput; }
-          loyaltyState = existing; localStorage.setItem('sdb_loyalty', JSON.stringify(loyaltyState)); renderWalletCard();
-          document.getElementById('custMemberId').value = loyaltyState.member_code;
-          statusMsg.textContent = `Βρέθηκε κάρτα (${loyaltyState.stamps}/5 σφραγίδες)!`; return;
-        }
-        const suffix = contactInput.replace(/\D/g, '').slice(-4) || Math.floor(1000 + Math.random() * 9000);
-        const newMember = { member_code: `SDB-${suffix}-${Math.floor(10 + Math.random() * 89)}`, full_name: nameInput || 'VIP Member', contact: contactInput, stamps: 0 };
-        const { data, error } = await db.from('members').insert([newMember]).select().single();
-        if (!error && data) { loyaltyState = data; localStorage.setItem('sdb_loyalty', JSON.stringify(loyaltyState)); renderWalletCard(); statusMsg.textContent = "Η κάρτα δημιουργήθηκε!"; }
-      } else {
-        const suffix = contactInput.replace(/\D/g, '').slice(-4) || '2027';
-        loyaltyState = { full_name: nameInput || 'VIP Member', contact: contactInput, member_code: `SDB-${suffix}-VIP`, stamps: loyaltyState.stamps || 0 };
-        localStorage.setItem('sdb_loyalty', JSON.stringify(loyaltyState)); renderWalletCard(); statusMsg.textContent = "Η κάρτα ενημερώθηκε!";
+
+      if (!nameInput || !contactInput) {
+        statusMsg.textContent = "Συμπλήρωσε και όνομα και κινητό/email!";
+        return;
       }
+
+      statusMsg.textContent = "Αναζήτηση...";
+
+      try {
+        if (db) {
+          const existing = await syncCustomerFromDB(contactInput);
+          if (existing) {
+            if (nameInput && existing.full_name !== nameInput) {
+              await db.from('members').update({ full_name: nameInput }).eq('id', existing.id);
+              existing.full_name = nameInput;
+            }
+            loyaltyState = existing;
+            localStorage.setItem('sdb_loyalty', JSON.stringify(loyaltyState));
+            renderWalletCard();
+            document.getElementById('custMemberId').value = loyaltyState.member_code;
+            statusMsg.textContent = `Βρέθηκε κάρτα (${loyaltyState.stamps}/5 σφραγίδες)!`;
+            unlockWalletButtons();
+            return;
+          }
+
+          const digits = contactInput.replace(/\D/g, '').slice(-4);
+          const suffix = digits || Math.floor(1000 + Math.random() * 9000);
+          const newMember = {
+            member_code: `SDB-${suffix}-${Math.floor(10 + Math.random() * 89)}`,
+            full_name: nameInput,
+            contact: contactInput,
+            stamps: 0
+          };
+
+          const { data, error } = await db.from('members').insert([newMember]).select().single();
+          if (error) {
+            console.error("Supabase insert error:", error.message);
+            loyaltyState = newMember;
+            localStorage.setItem('sdb_loyalty', JSON.stringify(loyaltyState));
+            renderWalletCard();
+            statusMsg.textContent = "Η κάρτα εκδόθηκε!";
+            unlockWalletButtons();
+            return;
+          }
+
+          loyaltyState = data;
+          localStorage.setItem('sdb_loyalty', JSON.stringify(loyaltyState));
+          renderWalletCard();
+          document.getElementById('custMemberId').value = loyaltyState.member_code;
+          statusMsg.textContent = "Η κάρτα δημιουργήθηκε!";
+          unlockWalletButtons();
+          return;
+        }
+      } catch (e) {
+        console.error(e);
+      }
+
+      const suffix = contactInput.replace(/\D/g, '').slice(-4) || '2027';
+      loyaltyState = {
+        full_name: nameInput,
+        contact: contactInput,
+        member_code: `SDB-${suffix}-VIP`,
+        stamps: loyaltyState.stamps || 0
+      };
+      localStorage.setItem('sdb_loyalty', JSON.stringify(loyaltyState));
+      renderWalletCard();
+      statusMsg.textContent = "Η κάρτα εκδόθηκε!";
+      unlockWalletButtons();
     }
 
     function renderWalletCard() {
@@ -590,21 +679,18 @@
         : `Ακόμα ${left} επίσκεψ${left === 1 ? 'η' : 'εις'} για ΔΩΡΕΑΝ γέμισμα κεριού!`;
     }
 
-    const PASS2U_MODEL_URL = "https://www.pass2u.net/p/UC-5nz-7p6i9?openExternalBrowser=1";
-
     function saveToWallet(platform) {
-      const memberName = loyaltyState.full_name || 'VIP Member';
-      const memberCode = loyaltyState.member_code || 'SDB-2027-VIP';
-      const stampsText = `${loyaltyState.stamps || 0} / 5`;
-
+      if (!isMemberAuthenticated) {
+        alert("Πάτα πρώτα «Έκδοση / Ανάκτηση Κάρτας» αφού συμπληρώσεις τα στοιχεία σου.");
+        return;
+      }
       const url = new URL(PASS2U_MODEL_URL);
-      url.searchParams.set('name', memberName);
-      url.searchParams.set('member_id', memberCode);
-      url.searchParams.set('stamps', stampsText);
-
-      // Ανοίγει κατευθείαν το Pass2U για προσθήκη σε Apple Wallet / Google Wallet
-      window.open(url.toString(), '_blank');
+      url.searchParams.set('name', loyaltyState.full_name);
+      url.searchParams.set('member_id', loyaltyState.member_code);
+      url.searchParams.set('stamps', `${loyaltyState.stamps || 0} / 5`);
+      window.location.href = url.toString();
     }
+
     function closeWalletModal() { const m = document.getElementById('walletModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
 
     // Admin
