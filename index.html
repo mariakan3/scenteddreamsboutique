@@ -105,11 +105,11 @@
         </div>
       </div>
 
-      <!-- Visual Collage Card -->
+      <!-- Visual Collage Card (100% Candles) -->
       <div class="grid grid-cols-2 gap-4">
         <div class="space-y-4">
           <div class="rounded-2xl overflow-hidden shadow-md bg-white p-2">
-            <img src="https://images.pexels.com/photos/3826678/pexels-photo-3826678.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Handmade Soy Candle" class="w-full h-56 object-cover rounded-xl">
+            <img src="https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=600&q=80" alt="Handmade Soy Candle" class="w-full h-56 object-cover rounded-xl">
           </div>
           <div class="rounded-2xl bg-blush/50 p-6 text-center">
             <p class="font-serif text-2xl font-semibold text-charcoal">5 Επισκέψεις</p>
@@ -122,7 +122,7 @@
             <p class="text-xs text-taupe mt-1" data-i18n="hero_card_soy">Οικολογικά, χειροποίητα & καθαρή καύση</p>
           </div>
           <div class="rounded-2xl overflow-hidden shadow-md bg-white p-2">
-            <img src="https://images.pexels.com/photos/4207892/pexels-photo-4207892.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Home Fragrance Diffuser" class="w-full h-56 object-cover rounded-xl">
+            <img src="https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=600&q=80" alt="Scented Candles" class="w-full h-56 object-cover rounded-xl">
           </div>
         </div>
       </div>
@@ -390,7 +390,6 @@
         <button onclick="closeAdminModal()" class="p-2 text-taupe hover:text-charcoal text-2xl">&times;</button>
       </div>
 
-      <!-- PIN Lock Screen -->
       <div id="adminLoginBox" class="space-y-4 py-6 text-center max-w-xs mx-auto">
         <p class="text-xs text-taupe">Βάλε το PIN διαχειριστή:</p>
         <input type="password" id="adminPinInput" placeholder="PIN (2027)" class="w-full text-center tracking-widest rounded-xl border border-sand bg-white px-4 py-3 text-sm focus:outline-none focus:border-terracotta">
@@ -400,9 +399,7 @@
         <p id="adminPinError" class="text-xs text-red-600 hidden">Λάθος PIN. Δοκίμασε ξανά.</p>
       </div>
 
-      <!-- Admin Content (Unlocked) -->
       <div id="adminContentBox" class="hidden space-y-6">
-        <!-- Admin Tabs -->
         <div class="flex gap-2 border-b border-sand pb-3">
           <button id="tabStampsBtn" onclick="switchAdminTab('stamps')" class="px-4 py-2 rounded-full bg-charcoal text-cream text-xs font-semibold">
             Σφραγίδες Πελατών
@@ -412,7 +409,6 @@
           </button>
         </div>
 
-        <!-- TAB 1: STAMPS -->
         <div id="adminTabStamps" class="space-y-5">
           <div class="bg-white p-5 rounded-2xl border border-sand space-y-3">
             <h4 class="text-xs font-bold uppercase tracking-wider text-terracotta">+ Προσθήκη / Ενημέρωση Πελάτη</h4>
@@ -441,9 +437,8 @@
           </div>
         </div>
 
-        <!-- TAB 2: PHOTOS MANAGER -->
         <div id="adminTabPhotos" class="hidden space-y-4">
-          <p class="text-xs text-taupe">Εδώ η Έφη μπορεί να ανεβάσει δική της φωτογραφία από το κινητό ή να βάλει ένα image link για κάθε προϊόν:</p>
+          <p class="text-xs text-taupe">Εδώ η Έφη μπορεί να ανεβάσει δική της φωτογραφία από το κινητό ή τον υπολογιστή της για κάθε προϊόν:</p>
           <div id="adminPhotosList" class="space-y-3 max-h-80 overflow-y-auto pr-1"></div>
         </div>
       </div>
@@ -566,7 +561,7 @@
       { category: "PERFUME & LUXURY", items: ["Red Baccarat", "Velvet Cashmere", "Summer Romance"] }
     ];
 
-    // --- DATA: PRODUCTS WITH ACCURATE WORKING IMAGES (NO FOLDER NEEDED) ---
+    // --- DATA: PRODUCTS (100% CANDLES & HOME FRAGRANCE) ---
     const defaultProducts = [
       {
         id: 1,
@@ -576,7 +571,7 @@
         desc_el: "Πολυτελής χρυσός δίσκος με καθρέφτη, 2 κεριά-δέντρα γούρια 2027 με κορδέλες και reed diffuser 100ml.",
         desc_en: "Luxury gold mirror tray with 2 festive 2027 tree charm candles and a 100ml reed diffuser.",
         variants: [{ label: "Πλήρες Σετ (25€)", price: 25 }],
-        image: "https://images.pexels.com/photos/6130082/pexels-photo-6130082.jpeg?auto=compress&cs=tinysrgb&w=700",
+        image: "https://images.unsplash.com/photo-1572726729207-a78d6feb18d7?auto=format&fit=crop&w=700&q=80",
         badge_el: "Best Seller 2027",
         badge_en: "Best Seller 2027"
       },
@@ -588,7 +583,7 @@
         desc_el: "Σύνθεση με έλατο, κουκουνάρια, 2 κεριά με ρόδι και 1 στρογγυλό κερί-γούρι με κόκκινη φούντα.",
         desc_en: "Festive arrangement with pine, two pomegranate candles, and one round charm candle with red tassel.",
         variants: [{ label: "Πλήρης Σύνθεση (22€)", price: 22 }],
-        image: "https://images.pexels.com/photos/5727926/pexels-photo-5727926.jpeg?auto=compress&cs=tinysrgb&w=700",
+        image: "https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=700&q=80",
         badge_el: "Limited",
         badge_en: "Limited"
       },
@@ -603,7 +598,7 @@
           { label: "Έτοιμη Σύνθεση (15€)", price: 15 },
           { label: "Πλούσια Διακόσμηση (20€)", price: 20 }
         ],
-        image: "https://images.pexels.com/photos/3303614/pexels-photo-3303614.jpeg?auto=compress&cs=tinysrgb&w=700"
+        image: "https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=700&q=80"
       },
       {
         id: 4,
@@ -616,7 +611,7 @@
           { label: "Αρκουδάκι Γούρι 2027 (4€)", price: 4 },
           { label: "Bubble Cube Γούρι 2027 (5€)", price: 5 }
         ],
-        image: "https://images.pexels.com/photos/6707628/pexels-photo-6707628.jpeg?auto=compress&cs=tinysrgb&w=700",
+        image: "https://images.unsplash.com/photo-1608181831718-c9ffd8685978?auto=format&fit=crop&w=700&q=80",
         badge_el: "Δώρο 2027",
         badge_en: "2027 Gift"
       },
@@ -628,7 +623,7 @@
         desc_el: "Ρεαλιστικό κερί σε κολονάτο ποτήρι κρασιού με διακριτικό shimmer και δροσερό άρωμα Aperol.",
         desc_en: "Realistic gel & soy candle in a stemmed wine glass with subtle shimmer and fresh Aperol scent.",
         variants: [{ label: "1 Τεμάχιο (12€)", price: 12 }],
-        image: "https://images.pexels.com/photos/5946081/pexels-photo-5946081.jpeg?auto=compress&cs=tinysrgb&w=700",
+        image: "https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=700&q=80",
         badge_el: "Signature",
         badge_en: "Signature"
       },
@@ -643,7 +638,7 @@
           { label: "100 ml - Όλα τα αρώματα (14€)", price: 14 },
           { label: "50 ml - Vanilla / White Musk (8€)", price: 8 }
         ],
-        image: "https://images.pexels.com/photos/4207892/pexels-photo-4207892.jpeg?auto=compress&cs=tinysrgb&w=700"
+        image: "https://images.unsplash.com/photo-1616401784845-180882ba9ba8?auto=format&fit=crop&w=700&q=80"
       },
       {
         id: 7,
@@ -657,7 +652,7 @@
           { label: "Σε στυλ Γούρι / Στολισμένο (4€)", price: 4 },
           { label: "Deluxe Γούρι 2027 (5€)", price: 5 }
         ],
-        image: "https://images.pexels.com/photos/4207788/pexels-photo-4207788.jpeg?auto=compress&cs=tinysrgb&w=700"
+        image: "https://images.unsplash.com/photo-1602928321679-560bb453f190?auto=format&fit=crop&w=700&q=80"
       },
       {
         id: 8,
@@ -671,7 +666,7 @@
           { label: "Medium Melter + Wax Melts (8€)", price: 8 },
           { label: "Large Melter + Wax Melts (10€)", price: 10 }
         ],
-        image: "https://images.pexels.com/photos/6621353/pexels-photo-6621353.jpeg?auto=compress&cs=tinysrgb&w=700"
+        image: "https://images.unsplash.com/photo-1596436889106-be35e843f974?auto=format&fit=crop&w=700&q=80"
       },
       {
         id: 9,
@@ -685,11 +680,10 @@
           { label: "Iced Coffee Glass Candle (12€)", price: 12 },
           { label: "Heart Candle Bowl (10€)", price: 10 }
         ],
-        image: "https://images.pexels.com/photos/4207891/pexels-photo-4207891.jpeg?auto=compress&cs=tinysrgb&w=700"
+        image: "https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=700&q=80"
       }
     ];
 
-    // Load any custom photo overrides set by Efthimia in Admin
     const customPhotos = JSON.parse(localStorage.getItem('sdb_custom_photos')) || {};
     const products = defaultProducts.map(p => ({
       ...p,
@@ -995,7 +989,7 @@
     }
 
     // =========================================================================
-    // 2. ADMIN PANEL LOGIC (Σφραγίδες + Αλλαγή Φωτογραφιών από την Έφη)
+    // 2. ADMIN PANEL LOGIC
     // =========================================================================
     function openAdminModal() {
       const modal = document.getElementById('adminModal');
