@@ -588,13 +588,20 @@
         : `Ακόμα ${left} επίσκεψ${left === 1 ? 'η' : 'εις'} για ΔΩΡΕΑΝ γέμισμα κεριού!`;
     }
 
+    const PASS2U_MODEL_URL = "https://www.pass2u.net/p/UC-5nz-7p6i9?openExternalBrowser=1";
+
     function saveToWallet(platform) {
-      document.getElementById('wmName').textContent = loyaltyState.full_name;
-      document.getElementById('wmId').textContent = loyaltyState.member_code;
-      document.getElementById('wmStamps').textContent = `${loyaltyState.stamps} / 5`;
-      document.getElementById('walletModalTitle').textContent = platform === 'apple' ? 'Apple Wallet Pass' : 'Google Wallet Pass';
-      document.getElementById('walletModalDesc').textContent = 'Αποθήκευσε το QR code στο κινητό σου ή δώσε το τηλέφωνο/κωδικό σου στην Έφη σε κάθε παραγγελία.';
-      const m = document.getElementById('walletModal'); m.classList.remove('hidden'); m.classList.add('flex');
+      const memberName = loyaltyState.full_name || 'VIP Member';
+      const memberCode = loyaltyState.member_code || 'SDB-2027-VIP';
+      const stampsText = `${loyaltyState.stamps || 0} / 5`;
+
+      const url = new URL(PASS2U_MODEL_URL);
+      url.searchParams.set('name', memberName);
+      url.searchParams.set('member_id', memberCode);
+      url.searchParams.set('stamps', stampsText);
+
+      // Ανοίγει κατευθείαν το Pass2U για προσθήκη σε Apple Wallet / Google Wallet
+      window.open(url.toString(), '_blank');
     }
     function closeWalletModal() { const m = document.getElementById('walletModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
 
