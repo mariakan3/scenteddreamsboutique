@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Scented Dreams Boutique | Handmade Soy Candles & Home Fragrance</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
@@ -22,13 +21,12 @@
   </script>
   <style>
     body { background-color: #FAF7F2; color: #2C2825; scroll-behavior: smooth; }
-    .wallet-card-gradient { background: linear-gradient(135deg, #2C2825 0%, #3E3630 60%, #5A4738 100%); }
   </style>
 </head>
 <body class="font-sans antialiased">
 
   <div class="bg-charcoal text-cream text-xs py-2 px-4 text-center tracking-wider">
-    <span data-i18n="announcement">100% Χειροποίητα Κεριά Σόγιας • Αποστολές σε Ελλάδα & Κύπρο • 5 Επισκέψεις = Δωρεάν Γέμισμα Κεριού ✨</span>
+    <span data-i18n="announcement">100% Χειροποίητα Κεριά Σόγιας • Αποστολές σε Ελλάδα & Κύπρο • Φτιαγμένα με αγάπη ✨</span>
   </div>
 
   <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-sand">
@@ -37,12 +35,8 @@
         <span class="font-serif text-2xl sm:text-3xl font-semibold tracking-wide text-charcoal">Scented Dreams</span>
         <span class="text-[10px] uppercase tracking-[0.25em] text-taupe -mt-1">Boutique</span>
       </a>
-      <nav class="hidden md:flex items-center space-x-7 text-sm font-medium text-charcoal/80">
+      <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-charcoal/80">
         <a href="#catalog" class="hover:text-terracotta transition" data-i18n="nav_shop">Συλλογή</a>
-        <a href="#loyalty" class="hover:text-terracotta transition flex items-center gap-1" data-i18n="nav_loyalty">
-          <span>Κάρτα Μέλους</span>
-          <span class="text-[10px] bg-gold/20 text-terracotta px-2 py-0.5 rounded-full font-semibold">VIP</span>
-        </a>
         <a href="#scents" class="hover:text-terracotta transition" data-i18n="nav_scents">Λίστα Αρωμάτων</a>
         <a href="#custom" class="hover:text-terracotta transition" data-i18n="nav_custom">Κατά Παραγγελία</a>
         <a href="#contact" class="hover:text-terracotta transition" data-i18n="nav_contact">Επικοινωνία</a>
@@ -67,7 +61,7 @@
         <p class="text-taupe text-base sm:text-lg max-w-xl leading-relaxed" data-i18n="hero_sub">100% φυσικό κερί σόγιας, γιορτινές συνθέσεις, αρωματικά χώρου και προσωποποιημένα δώρα στο άρωμα και το στυλ που ονειρεύεσαι.</p>
         <div class="flex flex-wrap gap-3 pt-2">
           <a href="#catalog" class="px-6 py-3.5 rounded-full bg-charcoal text-cream text-sm font-medium hover:bg-terracotta transition" data-i18n="hero_cta1">Εξερεύνησε τη Συλλογή</a>
-          <a href="#loyalty" class="px-6 py-3.5 rounded-full bg-blush/70 text-charcoal text-sm font-medium hover:bg-blush transition" data-i18n="hero_cta_wallet">Κάρτα Μέλους VIP</a>
+          <a href="#custom" class="px-6 py-3.5 rounded-full bg-blush/70 text-charcoal text-sm font-medium hover:bg-blush transition" data-i18n="hero_cta2">Δημιουργία Κατά Παραγγελία</a>
         </div>
       </div>
 
@@ -86,8 +80,8 @@
             </div>
           </div>
           <div class="rounded-2xl bg-blush/50 p-6 text-center">
-            <p class="font-serif text-2xl font-semibold text-charcoal">5 Επισκέψεις</p>
-            <p class="text-xs text-taupe mt-1" data-i18n="hero_card_scents">Δωρεάν γέμισμα κεριού σε δοχείο της επιλογής σου</p>
+            <p class="font-serif text-2xl font-semibold text-charcoal">35+ Αρώματα</p>
+            <p class="text-xs text-taupe mt-1" data-i18n="hero_card_scents">Διάλεξε το αγαπημένο σου άρωμα σε κάθε δημιουργία</p>
           </div>
         </div>
         <div class="space-y-4 pt-8">
@@ -130,83 +124,16 @@
     <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
   </section>
 
-  <!-- Loyalty Membership Card Section -->
-  <section id="loyalty" class="py-16 bg-sand/60 border-y border-sand">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-      <div class="space-y-6">
-        <div class="flex items-center gap-2">
-          <span class="px-3 py-1 rounded-full bg-gold/20 text-terracotta text-xs font-semibold uppercase" data-i18n="wallet_badge">Scented Dreams VIP Club</span>
-          <span id="dbSyncBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-white text-taupe border border-sand">● Live Sync</span>
-        </div>
-        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal" data-i18n="wallet_title">Ψηφιακή Κάρτα Μέλους</h2>
-        <p class="text-taupe text-sm sm:text-base leading-relaxed" data-i18n="wallet_sub">
-          Απόκτησε τη δική σου ψηφιακή κάρτα επιβράβευσης ή βρες τις σφραγίδες σου βάζοντας το κινητό/email σου! Στις <strong>5 επισκέψεις κερδίζεις ΔΩΡΕΑΝ γέμισμα κεριού σόγιας</strong> σε δοχείο της επιλογής σου.
-        </p>
-
-        <div class="bg-white p-6 rounded-3xl border border-sand space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-[11px] font-semibold uppercase text-taupe mb-1" data-i18n="wallet_name_lbl">Ονοματεπώνυμο</label>
-              <input type="text" id="memberNameInput" placeholder="π.χ. Μαρία Παπαδοπούλου" class="w-full rounded-xl border border-sand bg-cream px-3.5 py-2.5 text-sm">
-            </div>
-            <div>
-              <label class="block text-[11px] font-semibold uppercase text-taupe mb-1" data-i18n="wallet_phone_lbl">Κινητό ή Email</label>
-              <input type="text" id="memberContactInput" placeholder="69XXXXXXXX" class="w-full rounded-xl border border-sand bg-cream px-3.5 py-2.5 text-sm">
-            </div>
-          </div>
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-            <button type="button" onclick="issueOrLoadMemberCard()" class="px-5 py-2.5 rounded-full bg-terracotta text-white text-xs font-semibold hover:bg-charcoal transition" data-i18n="wallet_create_btn">Έκδοση / Ανάκτηση Κάρτας</button>
-            <span id="memberStatusMsg" class="text-xs text-emerald-700 font-medium"></span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Pass Preview -->
-      <div class="flex justify-center">
-        <div class="w-full max-w-sm wallet-card-gradient text-cream rounded-[28px] p-6 shadow-2xl border border-gold/30">
-          <div class="flex justify-between items-start border-b border-white/10 pb-4">
-            <div>
-              <p class="font-serif text-xl font-semibold text-white">Scented Dreams</p>
-              <p class="text-[10px] uppercase tracking-[0.25em] text-gold">Boutique • VIP Pass</p>
-            </div>
-            <span class="px-2.5 py-1 rounded-full bg-gold/20 text-gold text-[10px] font-semibold">REFILL REWARD</span>
-          </div>
-          <div class="grid grid-cols-2 gap-4 py-4 text-xs">
-            <div>
-              <span class="block text-[10px] uppercase text-cream/50">Member</span>
-              <span id="cardMemberName" class="font-semibold text-sm text-white">Guest Member</span>
-            </div>
-            <div class="text-right">
-              <span class="block text-[10px] uppercase text-cream/50">Visits / Σφραγίδες</span>
-              <span id="cardStampCount" class="font-semibold text-sm text-gold">0 / 5</span>
-            </div>
-          </div>
-          <div class="bg-white/5 rounded-2xl p-4 my-2 border border-white/10">
-            <p class="text-[11px] text-center text-cream/80 mb-3" id="rewardStatusText">Συγκέντρωσε 5 σφραγίδες για ΔΩΡΕΑΝ γέμισμα κεριού!</p>
-            <div class="grid grid-cols-5 gap-2" id="stampsContainer"></div>
-          </div>
-          <div class="mt-3 text-[11px] text-cream/70 text-center">🎁 <strong class="text-white">5η Επίσκεψη:</strong> Δωρεάν γέμισμα σε δοχείο της επιλογής σας</div>
-          <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between bg-white text-charcoal rounded-2xl p-3">
-            <div class="text-left">
-              <span class="block text-[9px] uppercase text-taupe font-semibold">Member ID</span>
-              <span id="cardMemberId" class="font-mono text-xs font-bold text-charcoal">SDB-2027-VIP</span>
-              <span class="block text-[9px] text-taupe mt-0.5">Σκανάρετε σε κάθε αγορά</span>
-            </div>
-            <img id="cardQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=90x90&data=SDB-2027-VIP" alt="QR" class="w-14 h-14 rounded-lg">
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- Scents -->
-  <section id="scents" class="py-16 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center mb-12">
-      <span class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold">Scent Library</span>
-      <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mt-1" data-i18n="scents_title">Πλήρης Λίστα Αρωμάτων</h2>
-      <p class="text-taupe text-sm mt-2" data-i18n="scents_sub">Όλα τα κεριά, diffusers, wax melts και αρωματικά ντουλάπας φτιάχνονται στο άρωμα που θα διαλέξεις</p>
+  <section id="scents" class="py-16 bg-sand/50 border-y border-sand">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold">Scent Library</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mt-1" data-i18n="scents_title">Πλήρης Λίστα Αρωμάτων</h2>
+        <p class="text-taupe text-sm mt-2" data-i18n="scents_sub">Όλα τα κεριά, diffusers, wax melts και αρωματικά ντουλάπας φτιάχνονται στο άρωμα που θα διαλέξεις</p>
+      </div>
+      <div id="scentsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
     </div>
-    <div id="scentsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
   </section>
 
   <!-- Custom Orders -->
@@ -237,13 +164,34 @@
           <select id="customScent" class="scent-select w-full rounded-xl border border-sand bg-cream px-4 py-3 text-sm"></select>
         </div>
         <div>
-          <label class="block text-xs font-semibold uppercase text-taupe mb-1.5" data-i18n="custom_colors">Χρώματα / Στολισμός / Κωδικός Μέλους</label>
-          <input type="text" id="customNotes" placeholder="π.χ. Κόκκινο & χρυσό, ή εξαργύρωση 5ης επίσκεψης..." class="w-full rounded-xl border border-sand bg-cream px-4 py-3 text-sm">
+          <label class="block text-xs font-semibold uppercase text-taupe mb-1.5" data-i18n="custom_colors">Χρώματα / Στολισμός / Σημειώσεις</label>
+          <input type="text" id="customNotes" placeholder="π.χ. Κόκκινο & χρυσό, με ρόδι..." class="w-full rounded-xl border border-sand bg-cream px-4 py-3 text-sm">
         </div>
         <div class="sm:col-span-2 pt-2">
           <button type="submit" class="w-full py-3.5 rounded-full bg-terracotta text-white text-sm font-semibold hover:bg-charcoal transition" data-i18n="custom_add">Προσθήκη Custom Δημιουργίας στο Καλάθι</button>
         </div>
       </form>
+    </div>
+  </section>
+
+  <!-- Candle Care -->
+  <section id="care" class="py-6 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-sand/60 rounded-3xl p-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+      <div>
+        <div class="text-2xl mb-2">🕯️</div>
+        <h3 class="font-serif text-xl font-semibold" data-i18n="care1_t">Πρώτη Καύση</h3>
+        <p class="text-xs text-taupe mt-1" data-i18n="care1_d">Άφησε το κερί αναμμένο μέχρι να λιώσει όλη η επιφάνεια (2-3 ώρες) για να αποφύγεις το τούνελ.</p>
+      </div>
+      <div>
+        <div class="text-2xl mb-2">✂️</div>
+        <h3 class="font-serif text-xl font-semibold" data-i18n="care2_t">Κόψιμο Φιτιλιού</h3>
+        <p class="text-xs text-taupe mt-1" data-i18n="care2_d">Κόβε το φιτίλι στα 5mm πριν από κάθε χρήση για καθαρή φλόγα χωρίς καπνό.</p>
+      </div>
+      <div>
+        <div class="text-2xl mb-2">♻️</div>
+        <h3 class="font-serif text-xl font-semibold" data-i18n="care3_t">Επαναχρησιμοποίηση Δοχείου</h3>
+        <p class="text-xs text-taupe mt-1" data-i18n="care3_d">Κράτησε το δοχείο σου! Μπορούμε να το γεμίσουμε ξανά με το άρωμα που θέλεις.</p>
+      </div>
     </div>
   </section>
 
@@ -272,13 +220,13 @@
     </div>
   </footer>
 
-  <!-- ADMIN MODAL -->
+  <!-- ADMIN MODAL (PHOTOS) -->
   <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/70 p-4">
     <div class="bg-cream rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-sand max-h-[90vh] overflow-y-auto space-y-6">
       <div class="flex items-center justify-between border-b border-sand pb-4">
         <div>
           <span class="text-[10px] uppercase tracking-widest text-terracotta font-bold">Efthimia Dashboard</span>
-          <h3 class="font-serif text-2xl font-semibold text-charcoal">Διαχείριση Πελατών & Φωτογραφιών</h3>
+          <h3 class="font-serif text-2xl font-semibold text-charcoal">Διαχείριση Φωτογραφιών Προϊόντων</h3>
         </div>
         <button onclick="closeAdminModal()" class="p-2 text-taupe hover:text-charcoal text-2xl">&times;</button>
       </div>
@@ -290,38 +238,9 @@
         <p id="adminPinError" class="text-xs text-red-600 hidden">Λάθος PIN.</p>
       </div>
 
-      <div id="adminContentBox" class="hidden space-y-6">
-        <div class="flex gap-2 border-b border-sand pb-3">
-          <button id="tabStampsBtn" onclick="switchAdminTab('stamps')" class="px-4 py-2 rounded-full bg-charcoal text-cream text-xs font-semibold">Σφραγίδες Πελατών</button>
-          <button id="tabPhotosBtn" onclick="switchAdminTab('photos')" class="px-4 py-2 rounded-full bg-sand text-charcoal text-xs font-semibold">Αλλαγή Φωτογραφιών</button>
-        </div>
-
-        <div id="adminTabStamps" class="space-y-5">
-          <div class="bg-white p-5 rounded-2xl border border-sand space-y-3">
-            <h4 class="text-xs font-bold uppercase text-terracotta">+ Προσθήκη / Ενημέρωση Πελάτη</h4>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              <input type="text" id="adminNewName" placeholder="Όνομα πελάτη" class="rounded-xl border border-sand bg-cream px-3 py-2 text-xs">
-              <input type="text" id="adminNewContact" placeholder="Τηλέφωνο ή Instagram" class="rounded-xl border border-sand bg-cream px-3 py-2 text-xs">
-              <select id="adminNewStamps" class="rounded-xl border border-sand bg-cream px-3 py-2 text-xs">
-                <option value="1">1 Σφραγίδα</option><option value="2">2 Σφραγίδες</option>
-                <option value="3">3 Σφραγίδες</option><option value="4">4 Σφραγίδες</option>
-                <option value="5">5 Σφραγίδες (Δώρο!)</option>
-              </select>
-            </div>
-            <button onclick="adminCreateOrUpdateMember()" class="w-full py-2.5 rounded-full bg-terracotta text-white text-xs font-semibold hover:bg-charcoal transition">Αποθήκευση Πελάτη & Σφραγίδων</button>
-          </div>
-          <div class="space-y-3">
-            <div class="flex justify-between items-center gap-2">
-              <h4 class="text-xs font-bold uppercase text-charcoal">Μέλη (<span id="totalMembersCount">0</span>)</h4>
-              <input type="text" id="adminSearchInput" oninput="renderAdminMembersList()" placeholder="Αναζήτηση..." class="rounded-xl border border-sand bg-white px-3 py-1.5 text-xs w-52">
-            </div>
-            <div id="adminMembersList" class="space-y-2.5 max-h-64 overflow-y-auto"></div>
-          </div>
-        </div>
-
-        <div id="adminTabPhotos" class="hidden space-y-3">
-          <div id="adminPhotosList" class="space-y-3 max-h-80 overflow-y-auto"></div>
-        </div>
+      <div id="adminContentBox" class="hidden space-y-4">
+        <p class="text-xs text-taupe">Ανέβασε φωτογραφίες από το κινητό ή τον υπολογιστή για κάθε προϊόν:</p>
+        <div id="adminPhotosList" class="space-y-3 max-h-96 overflow-y-auto"></div>
       </div>
     </div>
   </div>
@@ -346,7 +265,6 @@
         <div class="space-y-2.5 pt-2">
           <input type="text" id="custName" placeholder="Ονοματεπώνυμο / Full Name" class="w-full rounded-xl border border-sand bg-white px-3.5 py-2.5 text-xs">
           <input type="text" id="custPhone" placeholder="Τηλέφωνο & Πόλη (Ελλάδα/Κύπρος)" class="w-full rounded-xl border border-sand bg-white px-3.5 py-2.5 text-xs">
-          <input type="text" id="custMemberId" placeholder="Κωδικός Κάρτας Μέλους (προαιρετικό)" class="w-full rounded-xl border border-sand bg-white px-3.5 py-2.5 text-xs">
           <select id="paymentMethod" class="w-full rounded-xl border border-sand bg-white px-3.5 py-2.5 text-xs">
             <option value="Αντικαταβολή (Cash on Delivery)">Αντικαταβολή (Πληρωμή στον κούριερ)</option>
             <option value="IRIS (6942216324) / Revolut / Τράπεζα">IRIS (694 221 6324) / Revolut / Τραπεζική Μεταφορά</option>
@@ -377,12 +295,7 @@
   </div>
 
   <script>
-    const SUPABASE_URL = "https://zjatsbussrtuatjnppoq.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_jz8P6GXi3hnhD8mU7NuKCA_4_Yy6DGy";
     const EFTHIMIA_ADMIN_PIN = "2027";
-
-    const isSupabaseConfigured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_PROJECT_ID");
-    const db = isSupabaseConfigured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
     function svgUri(s) { return "data:image/svg+xml;utf8," + encodeURIComponent(s); }
 
@@ -426,252 +339,72 @@
 
     const i18n = {
       el: {
-        announcement: "100% Χειροποίητα Κεριά Σόγιας • Αποστολές σε Ελλάδα & Κύπρο • 5 Επισκέψεις = Δωρεάν Γέμισμα Κεριού ✨",
-        nav_shop: "Συλλογή", nav_loyalty: "Κάρτα Μέλους", nav_scents: "Λίστα Αρωμάτων", nav_custom: "Κατά Παραγγελία", nav_contact: "Επικοινωνία",
+        announcement: "100% Χειροποίητα Κεριά Σόγιας • Αποστολές σε Ελλάδα & Κύπρο • Φτιαγμένα με αγάπη ✨",
+        nav_shop: "Συλλογή", nav_scents: "Λίστα Αρωμάτων", nav_custom: "Κατά Παραγγελία", nav_contact: "Επικοινωνία",
         hero_badge: "From Our Hands To Your Home • By Efthimia",
         hero_title: "Χειροποίητα κεριά & αρώματα φτιαγμένα με αγάπη.",
         hero_sub: "100% φυσικό κερί σόγιας, γιορτινές συνθέσεις, αρωματικά χώρου και προσωποποιημένα δώρα στο άρωμα και το στυλ που ονειρεύεσαι.",
-        hero_cta1: "Εξερεύνησε τη Συλλογή", hero_cta_wallet: "Κάρτα Μέλους VIP",
-        hero_card_scents: "Δωρεάν γέμισμα κεριού σε δοχείο της επιλογής σου", hero_card_soy: "Οικολογικά, χειροποίητα & καθαρή καύση",
+        hero_cta1: "Εξερεύνησε τη Συλλογή", hero_cta2: "Δημιουργία Κατά Παραγγελία",
+        hero_card_scents: "Διάλεξε το αγαπημένο σου άρωμα σε κάθε δημιουργία", hero_card_soy: "Οικολογικά, χειροποίητα & καθαρή καύση",
         catalog_title: "Η Συλλογή Μας", catalog_sub: "Επίλεξε προϊόν, μέγεθος και το άρωμα της αρεσκείας σου",
         cat_all: "Όλα", cat_festive: "Γιορτινά & Γούρια", cat_candles: "Κεριά & Cocktails", cat_diffusers: "Αρωματικά Χώρου & Ντουλάπας", cat_melts: "Wax Melts & Melters",
-        wallet_badge: "Scented Dreams VIP Club", wallet_title: "Ψηφιακή Κάρτα Μέλους",
-        wallet_sub: "Απόκτησε τη δική σου ψηφιακή κάρτα επιβράβευσης ή βρες τις σφραγίδες σου βάζοντας το κινητό/email σου! Στις 5 επισκέψεις κερδίζεις ΔΩΡΕΑΝ γέμισμα κεριού σόγιας σε δοχείο της επιλογής σου.",
-        wallet_name_lbl: "Ονοματεπώνυμο", wallet_phone_lbl: "Κινητό ή Email", wallet_create_btn: "Έκδοση / Ανάκτηση Κάρτας",
         scents_title: "Πλήρης Λίστα Αρωμάτων", scents_sub: "Όλα τα κεριά, diffusers, wax melts και αρωματικά ντουλάπας φτιάχνονται στο άρωμα που θα διαλέξεις",
         custom_badge: "Bespoke Creations", custom_title: "Διακοσμητικές Πιατέλες, Refills & Μπομπονιέρες",
         custom_sub: "Θέλεις μια πιατέλα διακοσμημένη στο δικό σου budget (15€–25€), γέμισμα σε δικό σου δοχείο ή μπομπονιέρες; Φτιάξε το αίτημά σου εδώ!",
-        custom_type: "Είδος Δημιουργίας", custom_budget: "Επιθυμητό Budget (€)", custom_scent: "Επιλογή Αρώματος", custom_colors: "Χρώματα / Στολισμός / Κωδικός Μέλους", custom_add: "Προσθήκη Custom Δημιουργίας στο Καλάθι",
+        custom_type: "Είδος Δημιουργίας", custom_budget: "Επιθυμητό Budget (€)", custom_scent: "Επιλογή Αρώματος", custom_colors: "Χρώματα / Στολισμός / Σημειώσεις", custom_add: "Προσθήκη Custom Δημιουργίας στο Καλάθι",
+        care1_t: "Πρώτη Καύση", care1_d: "Άφησε το κερί αναμμένο μέχρι να λιώσει όλη η επιφάνεια (2-3 ώρες) για να αποφύγεις το τούνελ.",
+        care2_t: "Κόψιμο Φιτιλιού", care2_d: "Κόβε το φιτίλι στα 5mm πριν από κάθε χρήση για καθαρή φλόγα χωρίς καπνό.",
+        care3_t: "Επαναχρησιμοποίηση Δοχείου", care3_d: "Κράτησε το δοχείο σου! Μπορούμε να το γεμίσουμε ξανά με το άρωμα που θέλεις.",
         footer_contact: "Επικοινωνία & Παραγγελίες", cart_title: "Το Καλάθι Σου", subtotal: "Υποσύνολο", shipping: "Μεταφορικά (Ελλάδα / Κύπρος)", total: "Σύνολο",
         place_order: "Ολοκλήρωση & Αποστολή Παραγγελίας", modal_title: "Η παραγγελία σου είναι έτοιμη!", modal_sub: "Έχει αντιγραφεί στο πρόχειρο για να τη στείλεις με ένα κλικ στην Έφη!",
         add_btn: "Προσθήκη στο Καλάθι", empty_cart: "Το καλάθι σου είναι άδειο."
       },
       en: {
-        announcement: "100% Handmade Soy Candles • Shipped across Greece & Cyprus • 5 Visits = Free Candle Refill ✨",
-        nav_shop: "Collection", nav_loyalty: "Loyalty Card", nav_scents: "Scent List", nav_custom: "Custom Orders", nav_contact: "Contact",
+        announcement: "100% Handmade Soy Candles • Shipped across Greece & Cyprus • Handcrafted with love ✨",
+        nav_shop: "Collection", nav_scents: "Scent List", nav_custom: "Custom Orders", nav_contact: "Contact",
         hero_badge: "From Our Hands To Your Home • By Efthimia",
         hero_title: "Handmade candles & home scents crafted with love.",
         hero_sub: "100% natural soy wax, festive centerpieces, reed diffusers, and personalized gifts in your favorite scent and style.",
-        hero_cta1: "Explore Collection", hero_cta_wallet: "VIP Loyalty Card",
-        hero_card_scents: "Free candle refill in a vessel of your choice", hero_card_soy: "Eco-friendly, hand-poured & clean burn",
+        hero_cta1: "Explore Collection", hero_cta2: "Custom Creation",
+        hero_card_scents: "Choose your favorite fragrance in every creation", hero_card_soy: "Eco-friendly, hand-poured & clean burn",
         catalog_title: "Our Collection", catalog_sub: "Select product, option, and your preferred fragrance",
         cat_all: "All", cat_festive: "Festive & Lucky Charms", cat_candles: "Candles & Cocktails", cat_diffusers: "Diffusers & Wardrobe", cat_melts: "Wax Melts & Melters",
-        wallet_badge: "Scented Dreams VIP Club", wallet_title: "Digital Loyalty Card",
-        wallet_sub: "Get your digital reward card or retrieve your existing stamps by entering your phone/email! On your 5th visit enjoy a FREE soy candle refill.",
-        wallet_name_lbl: "Full Name", wallet_phone_lbl: "Phone or Email", wallet_create_btn: "Issue / Retrieve Pass",
         scents_title: "Complete Fragrance Menu", scents_sub: "All candles, diffusers, wax melts, and wardrobe tablets can be scented to order",
         custom_badge: "Bespoke Creations", custom_title: "Custom Platters, Refills & Event Favors",
         custom_sub: "Want a table platter styled to your budget (€15–€25), a refill in your own jar, or wedding favors? Request it here!",
-        custom_type: "Creation Type", custom_budget: "Target Budget (€)", custom_scent: "Select Fragrance", custom_colors: "Colors / Styling / Member ID", custom_add: "Add Custom Creation to Cart",
+        custom_type: "Creation Type", custom_budget: "Target Budget (€)", custom_scent: "Select Fragrance", custom_colors: "Colors / Styling / Notes", custom_add: "Add Custom Creation to Cart",
+        care1_t: "First Burn", care1_d: "Allow the wax to melt across the entire surface (2-3 hours) on first burn to prevent tunneling.",
+        care2_t: "Trim the Wick", care2_d: "Trim the wick to 5mm before every lighting for a clean, smoke-free flame.",
+        care3_t: "Vessel Refills", care3_d: "Keep your candle jar! We can refill it again with your favorite scent.",
         footer_contact: "Contact & Orders", cart_title: "Your Cart", subtotal: "Subtotal", shipping: "Shipping (Greece / Cyprus)", total: "Total",
         place_order: "Complete & Send Order", modal_title: "Your order is ready!", modal_sub: "Copied to clipboard! Send it to Efthimia with one click below.",
         add_btn: "Add to Cart", empty_cart: "Your cart is currently empty."
       }
     };
 
-    let currentLang = 'el', activeCategory = 'all', cart = [], allMembersCache = [];
-    let loyaltyState = JSON.parse(localStorage.getItem('sdb_loyalty')) || { full_name: 'Guest Member', contact: '', member_code: 'SDB-2027-VIP', stamps: 0 };
+    let currentLang = 'el', activeCategory = 'all', cart = [];
 
-    async function init() {
+    function init() {
       document.querySelectorAll('.scent-select').forEach(sel => {
         sel.innerHTML = scentsData.map(g => `<optgroup label="${g.category}">${g.items.map(s => `<option value="${s}">${s}</option>`).join('')}</optgroup>`).join('');
       });
       document.getElementById('scentsGrid').innerHTML = scentsData.map(g => `<div class="bg-white rounded-2xl p-6 border border-sand"><h3 class="text-xs font-bold tracking-[0.18em] text-terracotta uppercase mb-2">${g.category}</h3><p class="text-sm text-charcoal leading-relaxed">${g.items.join(' • ')}</p></div>`).join('');
-      renderProducts(); renderCart();
-      const badge = document.getElementById('dbSyncBadge');
-      if (isSupabaseConfigured) {
-        badge.textContent = "● Supabase Connected";
-        if (loyaltyState.contact) {
-          await syncCustomerFromDB(loyaltyState.contact);
-        }
-      } else { badge.textContent = "● Live Mode"; }
-      if (loyaltyState.full_name !== 'Guest Member') document.getElementById('memberNameInput').value = loyaltyState.full_name;
-      if (loyaltyState.contact) {
-        document.getElementById('memberContactInput').value = loyaltyState.contact;
-        document.getElementById('custMemberId').value = loyaltyState.member_code;
-      }
-      renderWalletCard();
+      renderProducts();
+      renderCart();
     }
 
-    async function syncCustomerFromDB(contactVal) {
-      if (!db || !contactVal) return null;
-      try {
-        const clean = contactVal.trim().toLowerCase();
-        const { data, error } = await db
-          .from('members')
-          .select('*')
-          .or(`contact.ilike.%${clean}%,member_code.ilike.%${clean}%`)
-          .limit(1);
-
-        if (error) {
-          console.error("Supabase read error:", error.message);
-          return null;
-        }
-        if (data && data.length > 0) {
-          loyaltyState = data[0];
-          localStorage.setItem('sdb_loyalty', JSON.stringify(loyaltyState));
-          return data[0];
-        }
-      } catch (err) {
-        console.error("Network/Supabase error:", err);
-      }
-      return null;
-    }
-
-    async function issueOrLoadMemberCard() {
-      const nameInput = document.getElementById('memberNameInput').value.trim();
-      const contactInput = document.getElementById('memberContactInput').value.trim();
-      const statusMsg = document.getElementById('memberStatusMsg');
-
-      if (!nameInput || !contactInput) {
-        statusMsg.textContent = "Συμπλήρωσε και όνομα και κινητό/email!";
-        return;
-      }
-
-      statusMsg.textContent = "Αναζήτηση...";
-
-      try {
-        if (db) {
-          const existing = await syncCustomerFromDB(contactInput);
-          if (existing) {
-            if (nameInput && existing.full_name !== nameInput) {
-              await db.from('members').update({ full_name: nameInput }).eq('id', existing.id);
-              existing.full_name = nameInput;
-            }
-            loyaltyState = existing;
-            localStorage.setItem('sdb_loyalty', JSON.stringify(loyaltyState));
-            renderWalletCard();
-            document.getElementById('custMemberId').value = loyaltyState.member_code;
-            statusMsg.textContent = `Βρέθηκε κάρτα (${loyaltyState.stamps}/5 σφραγίδες)!`;
-            return;
-          }
-
-          const digits = contactInput.replace(/\D/g, '').slice(-4);
-          const suffix = digits || Math.floor(1000 + Math.random() * 9000);
-          const newMember = {
-            member_code: `SDB-${suffix}-${Math.floor(10 + Math.random() * 89)}`,
-            full_name: nameInput,
-            contact: contactInput,
-            stamps: 0
-          };
-
-          const { data, error } = await db.from('members').insert([newMember]).select().single();
-          if (error) {
-            console.error("Supabase insert error:", error.message);
-            loyaltyState = newMember;
-            localStorage.setItem('sdb_loyalty', JSON.stringify(loyaltyState));
-            renderWalletCard();
-            statusMsg.textContent = "Η κάρτα εκδόθηκε!";
-            return;
-          }
-
-          loyaltyState = data;
-          localStorage.setItem('sdb_loyalty', JSON.stringify(loyaltyState));
-          renderWalletCard();
-          document.getElementById('custMemberId').value = loyaltyState.member_code;
-          statusMsg.textContent = "Η κάρτα δημιουργήθηκε!";
-          return;
-        }
-      } catch (e) {
-        console.error(e);
-      }
-
-      const suffix = contactInput.replace(/\D/g, '').slice(-4) || '2027';
-      loyaltyState = {
-        full_name: nameInput,
-        contact: contactInput,
-        member_code: `SDB-${suffix}-VIP`,
-        stamps: loyaltyState.stamps || 0
-      };
-      localStorage.setItem('sdb_loyalty', JSON.stringify(loyaltyState));
-      renderWalletCard();
-      statusMsg.textContent = "Η κάρτα εκδόθηκε!";
-    }
-
-    function renderWalletCard() {
-      document.getElementById('cardMemberName').textContent = loyaltyState.full_name || 'Guest Member';
-      document.getElementById('cardMemberId').textContent = loyaltyState.member_code || 'SDB-2027-VIP';
-      document.getElementById('cardStampCount').textContent = `${loyaltyState.stamps} / 5`;
-      document.getElementById('cardQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=${encodeURIComponent(loyaltyState.member_code + '|' + loyaltyState.full_name + '|Stamps:' + loyaltyState.stamps + '/5')}`;
-      let html = '';
-      for (let i = 1; i <= 5; i++) {
-        const active = i <= loyaltyState.stamps;
-        html += `<div class="aspect-square rounded-full flex items-center justify-center border ${active ? 'bg-gold text-charcoal border-gold' : 'bg-white/5 text-cream/40 border-white/20'}"><span class="text-xs font-bold">${i === 5 ? '🎁' : (active ? '🕯️' : i)}</span></div>`;
-      }
-      document.getElementById('stampsContainer').innerHTML = html;
-      const left = 5 - loyaltyState.stamps;
-      document.getElementById('rewardStatusText').innerHTML = loyaltyState.stamps >= 5
-        ? `<span class="text-gold font-semibold">🎉 Έχεις 1 ΔΩΡΕΑΝ γέμισμα κεριού διαθέσιμο!</span>`
-        : `Ακόμα ${left} επίσκεψ${left === 1 ? 'η' : 'εις'} για ΔΩΡΕΑΝ γέμισμα κεριού!`;
-    }
-
-    // Admin
+    // Admin (Photos)
     function openAdminModal() { const m = document.getElementById('adminModal'); m.classList.remove('hidden'); m.classList.add('flex'); }
     function closeAdminModal() { const m = document.getElementById('adminModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-    function switchAdminTab(tab) {
-      document.getElementById('adminTabStamps').classList.toggle('hidden', tab !== 'stamps');
-      document.getElementById('adminTabPhotos').classList.toggle('hidden', tab !== 'photos');
-      document.getElementById('tabStampsBtn').className = tab === 'stamps' ? "px-4 py-2 rounded-full bg-charcoal text-cream text-xs font-semibold" : "px-4 py-2 rounded-full bg-sand text-charcoal text-xs font-semibold";
-      document.getElementById('tabPhotosBtn').className = tab === 'photos' ? "px-4 py-2 rounded-full bg-charcoal text-cream text-xs font-semibold" : "px-4 py-2 rounded-full bg-sand text-charcoal text-xs font-semibold";
-      if (tab === 'photos') renderAdminPhotosList();
-    }
-    async function unlockAdmin() {
+    function unlockAdmin() {
       if (document.getElementById('adminPinInput').value.trim() === EFTHIMIA_ADMIN_PIN) {
         document.getElementById('adminPinError').classList.add('hidden');
         document.getElementById('adminLoginBox').classList.add('hidden');
         document.getElementById('adminContentBox').classList.remove('hidden');
-        await fetchAllMembersForAdmin();
-      } else { document.getElementById('adminPinError').classList.remove('hidden'); }
-    }
-    async function fetchAllMembersForAdmin() {
-      if (db) { const { data } = await db.from('members').select('*').order('created_at', { ascending: false }); allMembersCache = data || []; }
-      else { allMembersCache = JSON.parse(localStorage.getItem('sdb_admin_demo_members')) || [loyaltyState]; }
-      renderAdminMembersList();
-    }
-    async function adminCreateOrUpdateMember() {
-      const name = document.getElementById('adminNewName').value.trim();
-      const contact = document.getElementById('adminNewContact').value.trim();
-      const stamps = parseInt(document.getElementById('adminNewStamps').value, 10) || 1;
-      if (!name || !contact) return;
-      const suffix = contact.replace(/\D/g, '').slice(-4) || Math.floor(1000 + Math.random() * 9000);
-      const code = `SDB-${suffix}-${Math.floor(10 + Math.random() * 89)}`;
-      if (db) {
-        const { data: existing } = await db.from('members').select('*').ilike('contact', contact).limit(1);
-        if (existing && existing.length > 0) await db.from('members').update({ full_name: name, stamps }).eq('id', existing[0].id);
-        else await db.from('members').insert([{ member_code: code, full_name: name, contact, stamps }]);
+        renderAdminPhotosList();
       } else {
-        allMembersCache.unshift({ id: Date.now().toString(), member_code: code, full_name: name, contact, stamps });
-        localStorage.setItem('sdb_admin_demo_members', JSON.stringify(allMembersCache));
+        document.getElementById('adminPinError').classList.remove('hidden');
       }
-      document.getElementById('adminNewName').value = ''; document.getElementById('adminNewContact').value = '';
-      await fetchAllMembersForAdmin();
-    }
-    async function adminChangeStamps(memberId, newStamps, isRedeem = false) {
-      const clamped = Math.max(0, Math.min(5, newStamps));
-      if (db) {
-        const payload = { stamps: clamped };
-        if (isRedeem) { const t = allMembersCache.find(m => m.id === memberId); payload.total_refills_redeemed = (t?.total_refills_redeemed || 0) + 1; }
-        await db.from('members').update(payload).eq('id', memberId);
-      } else {
-        const m = allMembersCache.find(item => item.id === memberId); if (m) m.stamps = clamped;
-        localStorage.setItem('sdb_admin_demo_members', JSON.stringify(allMembersCache));
-      }
-      await fetchAllMembersForAdmin();
-    }
-    function renderAdminMembersList() {
-      const q = document.getElementById('adminSearchInput').value.trim().toLowerCase();
-      const filtered = allMembersCache.filter(m => (m.full_name||'').toLowerCase().includes(q) || (m.contact||'').toLowerCase().includes(q) || (m.member_code||'').toLowerCase().includes(q));
-      document.getElementById('totalMembersCount').textContent = filtered.length;
-      document.getElementById('adminMembersList').innerHTML = filtered.map(m => `
-        <div class="bg-white p-4 rounded-2xl border border-sand flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div><span class="font-semibold text-sm">${m.full_name}</span> <span class="font-mono text-[10px] bg-sand px-2 py-0.5 rounded-full">${m.member_code}</span><p class="text-xs text-taupe">📞 ${m.contact}</p></div>
-          <div class="flex items-center gap-2">
-            <button onclick="adminChangeStamps('${m.id}', ${m.stamps - 1})" class="w-8 h-8 rounded-full bg-sand font-bold">-1</button>
-            <span class="px-3 py-1 rounded-full bg-charcoal text-gold text-xs font-bold">${m.stamps} / 5</span>
-            <button onclick="adminChangeStamps('${m.id}', ${m.stamps + 1})" class="w-8 h-8 rounded-full bg-terracotta text-white font-bold">+1</button>
-            ${m.stamps >= 5 ? `<button onclick="adminChangeStamps('${m.id}', 0, true)" class="px-3 py-1.5 rounded-full bg-emerald-700 text-white text-[11px] font-semibold">Reset</button>` : ''}
-          </div>
-        </div>`).join('');
     }
     function renderAdminPhotosList() {
       document.getElementById('adminPhotosList').innerHTML = products.map(p => `
@@ -689,10 +422,22 @@
     function handleProductPhotoUpload(e, id) {
       const f = e.target.files[0]; if (!f) return;
       const r = new FileReader();
-      r.onload = ev => { customPhotos[id] = ev.target.result; localStorage.setItem('sdb_custom_photos', JSON.stringify(customPhotos)); products.find(p => p.id === id).image = ev.target.result; renderProducts(); renderAdminPhotosList(); };
+      r.onload = ev => {
+        customPhotos[id] = ev.target.result;
+        localStorage.setItem('sdb_custom_photos', JSON.stringify(customPhotos));
+        products.find(p => p.id === id).image = ev.target.result;
+        renderProducts();
+        renderAdminPhotosList();
+      };
       r.readAsDataURL(f);
     }
-    function resetProductPhoto(id) { delete customPhotos[id]; localStorage.setItem('sdb_custom_photos', JSON.stringify(customPhotos)); products.find(p => p.id === id).image = defaultProducts.find(p => p.id === id).image; renderProducts(); renderAdminPhotosList(); }
+    function resetProductPhoto(id) {
+      delete customPhotos[id];
+      localStorage.setItem('sdb_custom_photos', JSON.stringify(customPhotos));
+      products.find(p => p.id === id).image = defaultProducts.find(p => p.id === id).image;
+      renderProducts();
+      renderAdminPhotosList();
+    }
 
     // Catalog & Cart
     function renderProducts() {
@@ -741,7 +486,8 @@
       currentLang = currentLang === 'el' ? 'en' : 'el';
       document.getElementById('langToggle').textContent = currentLang === 'el' ? 'EN' : 'GR';
       document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (i18n[currentLang][k]) el.textContent = i18n[currentLang][k]; });
-      renderProducts(); renderCart(); renderWalletCard();
+      renderProducts();
+      renderCart();
     }
     function addToCart(id) {
       const p = products.find(x => x.id === id);
@@ -751,12 +497,21 @@
       const key = `${id}-${v.label}-${scent}`;
       const ex = cart.find(i => i.key === key);
       if (ex) ex.qty++; else cart.push({ key, title, variant: v.label, scent, price: v.price, qty: 1 });
-      renderCart(); toggleCart(true);
+      renderCart();
+      toggleCart(true);
     }
     function addCustomOrderToCart(e) {
       e.preventDefault();
-      cart.push({ key: `custom-${Date.now()}`, title: `Custom: ${document.getElementById('customType').value}`, variant: document.getElementById('customNotes').value.trim() || 'Κατόπιν συνεννόησης', scent: document.getElementById('customScent').value, price: parseFloat(document.getElementById('customBudget').value) || 0, qty: 1 });
-      renderCart(); toggleCart(true);
+      cart.push({
+        key: `custom-${Date.now()}`,
+        title: `Custom: ${document.getElementById('customType').value}`,
+        variant: document.getElementById('customNotes').value.trim() || 'Κατόπιν συνεννόησης',
+        scent: document.getElementById('customScent').value,
+        price: parseFloat(document.getElementById('customBudget').value) || 0,
+        qty: 1
+      });
+      renderCart();
+      toggleCart(true);
     }
     function updateQty(idx, d) { cart[idx].qty += d; if (cart[idx].qty <= 0) cart.splice(idx, 1); renderCart(); }
     function renderCart() {
@@ -778,13 +533,12 @@
     }
     function toggleCart(open = false) { const d = document.getElementById('cartDrawer'); open ? d.classList.remove('hidden') : d.classList.toggle('hidden'); }
     function completeOrder() {
-      const name = document.getElementById('custName').value.trim() || loyaltyState.full_name;
+      const name = document.getElementById('custName').value.trim() || '-';
       const phone = document.getElementById('custPhone').value.trim() || '-';
-      const memberCode = document.getElementById('custMemberId').value.trim() || loyaltyState.member_code;
       const payment = document.getElementById('paymentMethod').value;
       const total = document.getElementById('cartTotal').textContent;
       const lines = cart.map((i, idx) => `${idx + 1}. ${i.title} (${i.variant}) | Άρωμα: ${i.scent} x${i.qty} = ${(i.price * i.qty).toFixed(2)}€`).join('\n');
-      const summary = `✨ ΝΕΑ ΠΑΡΑΓΓΕΛΙΑ - Scented Dreams Boutique ✨\n\n👤 Όνομα: ${name}\n📞 Τηλ/Πόλη: ${phone}\n🪪 Κάρτα Μέλους: ${memberCode} (${loyaltyState.stamps}/5)\n💳 Πληρωμή: ${payment}\n\n🕯️ Προϊόντα:\n${lines}\n\n💰 Σύνολο: ${total}`;
+      const summary = `✨ ΝΕΑ ΠΑΡΑΓΓΕΛΙΑ - Scented Dreams Boutique ✨\n\n👤 Όνομα: ${name}\n📞 Τηλ/Πόλη: ${phone}\n💳 Πληρωμή: ${payment}\n\n🕯️ Προϊόντα:\n${lines}\n\n💰 Σύνολο: ${total}`;
       navigator.clipboard?.writeText(summary);
       document.getElementById('orderSummaryText').textContent = summary;
       const enc = encodeURIComponent(summary);
