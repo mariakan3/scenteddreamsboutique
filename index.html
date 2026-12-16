@@ -160,40 +160,42 @@
           </div>
         </div>
 
-        <div class="space-y-2.5">
-          <p class="text-xs font-medium text-taupe" data-i18n="wallet_save_hint">Αποθήκευσε την κάρτα στο κινητό σου:</p>
-          <div class="flex flex-wrap gap-3">
-            <button onclick="saveToWallet('apple')" class="flex items-center gap-3 bg-black text-white px-5 py-3 rounded-xl border border-white/15 hover:opacity-90 transition shadow-sm">
-              <svg class="w-7 h-7 shrink-0" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="3" y="6" width="30" height="24" rx="5" fill="#1C1C1E" stroke="#3A3A3C" stroke-width="1.2"/>
-                <path d="M6 10.5C6 9.11929 7.11929 8 8.5 8H27.5C28.8807 8 30 9.11929 30 10.5V13H6V10.5Z" fill="#3B82F6"/>
-                <path d="M6 12.5H30V15.5H6V12.5Z" fill="#F59E0B"/>
-                <path d="M6 15H30V18H6V15Z" fill="#10B981"/>
-                <path d="M6 17.5H30V20.5H6V17.5Z" fill="#EF4444"/>
-                <path d="M5 18H13.2C13.7 20.3 15.6 22 18 22C20.4 22 22.3 20.3 22.8 18H31V25.5C31 27.433 29.433 29 27.5 29H8.5C6.567 29 5 27.433 5 25.5V18Z" fill="#F5F5F7"/>
-              </svg>
-              <div class="text-left leading-tight">
-                <span class="block text-[9px] uppercase tracking-wider text-white/80">Add to</span>
-                <span class="block text-sm font-semibold text-white">Apple Wallet</span>
-              </div>
-            </button>
+<div class="space-y-2.5">
+            <p id="walletLockHint" class="text-xs font-medium text-terracotta">
+              🔒 Συμπλήρωσε όνομα & κινητό/email και πάτα «Έκδοση / Ανάκτηση Κάρτας» για να ξεκλειδώσει το Wallet:
+            </p>
+            <div id="walletButtonsWrap" class="flex flex-wrap gap-3 opacity-40 pointer-events-none transition duration-300">
+              <!-- Apple Wallet -->
+              <button type="button" onclick="saveToWallet('apple')" class="flex items-center gap-3 bg-black text-white px-5 py-3 rounded-xl border border-white/15 hover:opacity-90 transition shadow-sm">
+                <svg class="w-7 h-7 shrink-0" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="3" y="6" width="30" height="24" rx="5" fill="#1C1C1E" stroke="#3A3A3C" stroke-width="1.2"/>
+                  <path d="M6 10.5C6 9.11929 7.11929 8 8.5 8H27.5C28.8807 8 30 9.11929 30 10.5V13H6V10.5Z" fill="#3B82F6"/>
+                  <path d="M6 12.5H30V15.5H6V12.5Z" fill="#F59E0B"/>
+                  <path d="M6 15H30V18H6V15Z" fill="#10B981"/>
+                  <path d="M6 17.5H30V20.5H6V17.5Z" fill="#EF4444"/>
+                  <path d="M5 18H13.2C13.7 20.3 15.6 22 18 22C20.4 22 22.3 20.3 22.8 18H31V25.5C31 27.433 29.433 29 27.5 29H8.5C6.567 29 5 27.433 5 25.5V18Z" fill="#F5F5F7"/>
+                </svg>
+                <div class="text-left leading-tight">
+                  <span class="block text-[9px] uppercase tracking-wider text-white/80">Add to</span>
+                  <span class="block text-sm font-semibold text-white">Apple Wallet</span>
+                </div>
+              </button>
 
-            <!-- Official-style Google Wallet Button -->
-            <button onclick="saveToWallet('google')" class="flex items-center gap-3 bg-[#1F1F1F] text-white px-5 py-3 rounded-xl border border-white/15 hover:opacity-90 transition shadow-sm">
-              <svg class="w-7 h-7 shrink-0" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="4" y="7" width="28" height="10" rx="3" fill="#4285F4"/>
-                <rect x="4" y="11" width="28" height="10" rx="3" fill="#34A853"/>
-                <rect x="4" y="15" width="28" height="10" rx="3" fill="#FBBC05"/>
-                <path d="M4 19H12.5C13.3 21.3 15.5 23 18 23C20.5 23 22.7 21.3 23.5 19H32V25C32 27.2091 30.2091 29 28 29H8C5.79086 29 4 27.2091 4 25V19Z" fill="#EA4335"/>
-              </svg>
-              <div class="text-left leading-tight">
-                <span class="block text-[9px] uppercase tracking-wider text-white/80">Save to</span>
-                <span class="block text-sm font-semibold text-white">Google Wallet</span>
-              </div>
-            </button>
+              <!-- Google Wallet -->
+              <button type="button" onclick="saveToWallet('google')" class="flex items-center gap-3 bg-[#1F1F1F] text-white px-5 py-3 rounded-xl border border-white/15 hover:opacity-90 transition shadow-sm">
+                <svg class="w-7 h-7 shrink-0" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="4" y="7" width="28" height="10" rx="3" fill="#4285F4"/>
+                  <rect x="4" y="11" width="28" height="10" rx="3" fill="#34A853"/>
+                  <rect x="4" y="15" width="28" height="10" rx="3" fill="#FBBC05"/>
+                  <path d="M4 19H12.5C13.3 21.3 15.5 23 18 23C20.5 23 22.7 21.3 23.5 19H32V25C32 27.2091 30.2091 29 28 29H8C5.79086 29 4 27.2091 4 25V19Z" fill="#EA4335"/>
+                </svg>
+                <div class="text-left leading-tight">
+                  <span class="block text-[9px] uppercase tracking-wider text-white/80">Save to</span>
+                  <span class="block text-sm font-semibold text-white">Google Wallet</span>
+                </div>
+              </button>
+            </div>
           </div>
-        </div>
-      </div>
 
       <!-- Pass Preview -->
       <div class="flex justify-center">
